@@ -1,26 +1,14 @@
 import { $ } from 'bun'
+import { getAzureSettings } from '../config.ts'
 import * as PrList from '../models/PrList.ts'
 import * as RepoList from '../models/RepoList.ts'
 import * as PrReviewerList from '../models/PrReviewerList.ts'
 import * as ReviewerVote from '../models/ReviewerVote.ts'
 import * as PrStatus from '../models/PrStatus.ts'
 
-function requireEnv(name: string): string {
-	const value = process.env[name]
-	if (!value) {
-		throw new Error(
-			`${name} must be set (e.g. via .env). See .env.example.`
-		)
-	}
-	return value
-}
-
-const ORG = requireEnv('AZDO_ORG')
-const PROJECT = requireEnv('AZDO_PROJECT')
-const PR_TOP = Number(process.env.AZDO_PR_TOP ?? 20)
-
 export function prWebUrl(repository: string, prId: number, view?: 'files'): string {
-	const base = `${ORG.replace(/\/$/, '')}/${encodeURIComponent(PROJECT)}/_git/${encodeURIComponent(repository)}/pullrequest/${prId}`
+	const { org, project } = getAzureSettings()
+	const base = `${org.replace(/\/$/, '')}/${encodeURIComponent(project)}/_git/${encodeURIComponent(repository)}/pullrequest/${prId}`
 	return view === 'files' ? `${base}?_a=files` : base
 }
 
@@ -107,13 +95,14 @@ function formatCreatedAt(iso: string | undefined): string {
 }
 
 export async function listRepos(): Promise<RepoList.Type> {
+	const { org, project } = getAzureSettings()
 	const repos = await azJson<AzRepo[]>([
 		'repos',
 		'list',
 		'--organization',
-		ORG,
+		org,
 		'--project',
-		PROJECT,
+		project,
 	])
 
 	return repos
@@ -139,6 +128,7 @@ interface AzPolicyEvaluation {
 
 export async function getPrChecksStatus(prId: number): Promise<PrChecksStatus> {
 	try {
+		const { org, project } = getAzureSettings()
 		const evaluations = await azJson<AzPolicyEvaluation[]>([
 			'repos',
 			'pr',
@@ -147,9 +137,9 @@ export async function getPrChecksStatus(prId: number): Promise<PrChecksStatus> {
 			'--id',
 			String(prId),
 			'--organization',
-			ORG,
+			org,
 			'--project',
-			PROJECT,
+			project,
 		])
 
 		const blocking = evaluations.filter(
@@ -166,20 +156,21 @@ export async function listPullRequests(
 	repository: string,
 	status: PrStatus.Type
 ): Promise<PrList.Type> {
+	const { org, project, prTop } = getAzureSettings()
 	const prs = await azJson<AzPr[]>([
 		'repos',
 		'pr',
 		'list',
 		'--organization',
-		ORG,
+		org,
 		'--project',
-		PROJECT,
+		project,
 		'--repository',
 		repository,
 		'--status',
 		status,
 		'--top',
-		String(PR_TOP),
+		String(prTop),
 	])
 
 	const mapped = prs.map((pr) => {

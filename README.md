@@ -16,9 +16,17 @@ az devops configure --defaults organization=https://dev.azure.com/<your-org> pro
 
 ```bash
 bun install
-cp .env.example .env   # set AZDO_ORG and AZDO_PROJECT
+mkdir -p ~/.config/az-pr
+cat > ~/.config/az-pr/config.json << 'EOF'
+{
+  "org": "https://dev.azure.com/<your-org>",
+  "project": "<your-project>"
+}
+EOF
 bun start
 ```
+
+After that you can start from any directory (e.g. `bun ~/git/Azure-PR-TUI/index.ts`).
 
 ## Controls
 
@@ -34,15 +42,19 @@ bun start
 
 Pinned repos (`★`) appear alphabetically at the top. Pins are stored in `~/.config/az-pr/state.json`.
 
-## Environment
+## Configuration
 
-Configure via a `.env` file (loaded automatically by Bun; see `.env.example`).
+`~/.config/az-pr/config.json`
 
-| Variable | Required | Default |
-| --- | --- | --- |
-| `AZDO_ORG` | yes | – |
-| `AZDO_PROJECT` | yes | – |
-| `AZDO_PR_TOP` | no | `20` |
+```json
+{
+  "org": "https://dev.azure.com/<your-org>",
+  "project": "<your-project>",
+  "prTop": 20
+}
+```
+
+`prTop` is optional (default: `20`).
 
 ## Dependencies (pinned, ≥ 4 weeks old as of 2026-07-14)
 
