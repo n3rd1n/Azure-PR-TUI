@@ -1,0 +1,37 @@
+// Monokai-inspired palette (defaults)
+export const DEFAULT_COLORS = {
+	bg: '#272822',
+	panel: '#272822',
+	border: '#75715E',
+	borderFocus: '#F8F8F2',
+	text: '#F8F8F2',
+	textDim: '#75715E',
+	textSelected: '#F8F8F2',
+	muted: '#75715E',
+	selectedBg: '#3E3D32',
+	// Inhalt
+	// title: "#F8F8F2",
+	title: '#E6DB7480',
+	titleSelected: '#E6DB74',
+	date: '#AE81FF40',
+	dateSelected: '#AE81FF',
+	person: '#66D9EF40',
+	personSelected: '#66D9EF',
+	// author: "#A6E22E40",
+	// authorSelected: "#A6E22E",
+	author: '#FD971F80',
+	authorSelected: '#FD971F',
+	prIdSelected: '#A6E22E',
+	prId: '#A6E22E40',
+
+	separator: '#75715E',
+	// Status / Votes
+	voteApproved: '#A6E22E',
+	votePending: '#66D9EF',
+	voteRejected: '#F92672',
+	statusActive: '#66D9EF',
+	statusCompleted: '#A6E22E',
+	statusAbandoned: '#F92672',
+	pin: '#FD971F',
+	draft: '#F92672',
+}

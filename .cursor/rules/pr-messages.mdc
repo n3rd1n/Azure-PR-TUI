@@ -1,0 +1,42 @@
+---
+description: Best practices for pull request titles and descriptions.
+alwaysApply: true
+---
+
+# Pull Request Messages
+
+When drafting pull request titles, descriptions, or summaries, use clear, review-friendly English.
+
+## Title
+
+- Use an imperative, concise title under 72 characters when possible.
+- Start with a lowercase verb such as `add`, `fix`, `update`, `remove`, `refactor`, `document`, or `test`.
+- Describe the user-facing or reviewer-relevant outcome, not implementation trivia.
+- Do not include ticket IDs unless the user or repository convention requires them.
+
+Good examples:
+
+- `move Azure DevOps settings to environment variables`
+- `fix branch checkout error handling`
+- `document local setup with Bun`
+
+## Description
+
+Use this structure unless the platform or user requests a different one:
+
+```markdown
+## Summary
+- Explain the main behavioral or documentation change.
+- Mention important implementation details only when they help reviewers.
+
+## Test Plan
+- List commands run, manual checks, or state `Not run` with a short reason.
+```
+
+## Quality Bar
+
+- Be specific about what changed and why.
+- Call out migrations, config changes, env vars, permissions, or compatibility impact.
+- Avoid vague phrases like "various fixes", "minor cleanup", or "updates".
+- Do not claim tests were run unless they actually were.
+- Do not mention secrets, private org names, or local machine paths unless necessary for the PR.
