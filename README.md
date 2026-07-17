@@ -1,4 +1,4 @@
-# az-pr
+# Azure-PR-TUI
 
 Terminal UI for Azure DevOps pull requests (OpenTUI).
 
